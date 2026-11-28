@@ -54,7 +54,6 @@ export default function SiteNav({ quoteHref = '/services' }: { quoteHref?: strin
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
         <Link to="/" className="flex items-center gap-2.5">
           <Monolith still className="h-8 w-8" />
-          <span className="sr-only">Foundation Stone Algorithms</span>
           <span className="text-sm font-semibold tracking-tight">Foundation Stone Algorithms</span>
         </Link>
 
