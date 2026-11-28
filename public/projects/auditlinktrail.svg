@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>The Ascent — a staircase of sealed courses climbing the trail; the newest entry sits on top in gold</title>
+  <rect width="256" height="256" rx="56" fill="#F4F0E6"/>
+  <path fill="#14110C" d="M44 204v-24h32v-44h32V92h32V72h32V48h32v24h-32v20h-32v44h-32v44h-32v24Z"/>
+  <path fill="#C9A45C" d="M140 48h64v24h-64Z"/>
+</svg>

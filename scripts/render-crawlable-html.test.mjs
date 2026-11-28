@@ -31,6 +31,16 @@ const homepageHtml = `<!DOCTYPE html>
   <meta name="twitter:description"
     content="${HOMEPAGE_DESCRIPTION}" />
   <title>${HOMEPAGE_TITLE}</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://www.foundationstonealgorithms.shop/#website",
+      "url": "https://www.foundationstonealgorithms.shop/",
+      "name": "Foundation Stone Algorithms",
+      "inLanguage": "en"
+    }
+  </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -301,6 +311,18 @@ test('no currency character or amount appears on the pricing fallback', () => {
   const html = rendered('/pricing');
   assert.doesNotMatch(rendered('/pricing'), /[$€£¥]/);
   assert.ok(!/\d+\s?(USD|EUR|GBP)/i.test(html));
+});
+
+test('every prerendered page keeps the WebSite name so search results show the brand, not the URL', () => {
+  for (const pathname of ['/services', '/mobile', '/web', '/about', '/pricing']) {
+    const website = jsonLdScript(rendered(pathname), 'WebSite');
+    assert.equal(website.name, 'Foundation Stone Algorithms', `${pathname} lost the site name`);
+    assert.equal(
+      website['@id'],
+      'https://www.foundationstonealgorithms.shop/#website',
+      `${pathname} lost the shared site identity`,
+    );
+  }
 });
 
 test('every prerendered fallback carries the full primary navigation', () => {

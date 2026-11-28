@@ -210,19 +210,6 @@ function absolutizeAssetUrls(html) {
   return html.replace(/(\s(?:src|href)=["'])\.\/assets\//g, '$1/assets/');
 }
 
-function removeHomepageOnlyWebsiteSchema(html) {
-  return html.replace(
-    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
-    (script, json) => {
-      try {
-        return JSON.parse(json)['@type'] === 'WebSite' ? '' : script;
-      } catch {
-        return script;
-      }
-    },
-  );
-}
-
 function divElementById(html, id) {
   const openingIndex = html.indexOf(`<div id="${id}"`);
   if (openingIndex === -1) return '';
@@ -277,7 +264,7 @@ function injectBreadcrumbSchema(html, route) {
 }
 
 export function renderCrawlableDocument(templateHtml, route) {
-  let html = removeHomepageOnlyWebsiteSchema(absolutizeAssetUrls(templateHtml));
+  let html = absolutizeAssetUrls(templateHtml);
   html = setTitle(html, route.title);
   html = setMetaContent(html, 'description', route.description);
   html = setMetaContent(html, 'og:title', route.title, 'property');

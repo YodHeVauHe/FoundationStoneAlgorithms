@@ -47,6 +47,33 @@ const capabilities = [
   },
 ] as const;
 
+const selectedWork = [
+  {
+    id: 'tokenwork',
+    name: 'TokenWork',
+    icon: '/projects/tokenwork.svg',
+    status: 'In development',
+    line: 'Capital-markets infrastructure for legally structured SME equity issuance — connecting African businesses and investors to raise, hold, and service capital.',
+    tags: 'FinTech · Solana · Rust',
+  },
+  {
+    id: 'auditlinktrail',
+    name: 'AuditLinkTrail',
+    icon: '/projects/auditlinktrail.svg',
+    status: 'In development',
+    line: 'Institutional audit infrastructure that records events with clear ordering and attribution, and keeps evidence verifiable by independent counterparties.',
+    tags: 'Governance · Verifiable records',
+  },
+  {
+    id: 'backtestengine',
+    name: 'BacktestEngine',
+    icon: '/projects/backtestengine.png',
+    status: 'In development',
+    line: 'Local-first trading research platform — replay historical markets tick by tick, paper-trade your strategy, and review every trade in one workspace.',
+    tags: 'Trading · Rust + React',
+  },
+] as const;
+
 const trustMetrics = [
   { value: '100%', label: 'Client Customized' },
   { value: 'Agentic', label: 'Autonomy Core' },
@@ -282,6 +309,46 @@ function Home() {
                   </span>
                   <ArrowUpRight className="h-6 w-6 shrink-0 text-muted-foreground transition-all duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-black" />
                 </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Selected work — the studio's active builds, presented like a case-study index. */}
+        <section id="work" className="scroll-mt-16 border-t border-border px-6 py-24">
+          <Reveal>
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">
+              Selected Work
+            </span>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tighter sm:text-4xl">
+              Systems we&apos;re building
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Active studio projects across capital markets, institutional audit, and trading
+              research — each engineered end to end, from protocol to interface.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3">
+            {selectedWork.map((project, index) => (
+              <Reveal key={project.id} delay={index * 0.06}>
+                <article className="flex h-full flex-col gap-4 bg-background p-6 sm:p-7">
+                  <img
+                    src={project.icon}
+                    alt={`${project.name} icon`}
+                    loading="lazy"
+                    className="h-14 w-14 rounded-xl border border-border"
+                  />
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      0{index + 1} · {project.status}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold tracking-tight">{project.name}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{project.line}</p>
+                  <p className="mt-auto font-mono text-[10px] uppercase tracking-[0.18em] text-goggles">
+                    {project.tags}
+                  </p>
+                </article>
               </Reveal>
             ))}
           </div>
